@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>为什么切到便宜的 AI 模型，这一轮反而更贵？</title>
+</head>
+<body style="margin:0;padding:0;background:#eceae4;">
+<section style="max-width:677px;margin:0 auto;padding:28px 20px 48px;background:#faf7f0;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#3a3a3a;font-size:17px;line-height:1.9;letter-spacing:0.3px;overflow-wrap:break-word;">
+  <section style="margin:0 0 22px;">
+    <p style="margin:0 0 14px;font-size:0;line-height:1;" aria-hidden="true"><span style="display:inline-block;width:36px;height:4px;background:#2d5f4f;border-radius:2px;"></span><span style="display:inline-block;width:8px;height:4px;background:#c9b879;border-radius:2px;margin-left:4px;"></span></p>
+    <h1 style="margin:0 0 14px;font-size:26px;line-height:1.45;font-weight:800;color:#1a1a1a;letter-spacing:0.5px;">为什么切到便宜的 AI 模型，这一轮反而更贵？</h1>
+    <p style="margin:0;font-size:14px;color:#6a6a6a;line-height:1.6;">竹心一言</p>
+  </section>
+
+  <p style="margin:0 0 20px;">假设有人用 AI 排查程序报错，已经贴过一大段日志，来回对了好几轮。眼看只剩一个小问题，他换了单价更低的模型，问了一句「那下一步查哪儿？」<span style="background:#fce7f3;padding:0 4px;border-radius:3px;">只问一句，花费却可能更高。</span></p>
+  <p style="margin:0 0 20px;">新模型要知道「下一步」指什么，可能得<span style="color:#2d5f4f;font-weight:700;">重新处理前面那一长串材料</span>。原模型手里可能还有一份能接着用的「笔记」。同样问一句，两边要重新做的活未必一样多。</p>
+  <p style="margin:0 0 20px;">这笔账和<span style="color:#2d5f4f;font-weight:700;">按量计费的 API 或按用量结算的工具</span>有关。买的是包月服务，切模型会不会影响扣费或额度，要看套餐规则。</p>
+
+  <section style="margin:32px 0 20px;padding:16px 18px;background:#eef4f1;border-radius:12px;border-left:6px solid #2d5f4f;">
+    <h2 style="margin:0;font-size:21px;line-height:1.5;font-weight:800;color:#1a1a1a;">账单算的是整轮</h2>
+  </section>
+  <p style="margin:0 0 20px;">服务通常用 <span style="color:#2d5f4f;font-weight:700;">token</span> 算用量。它是模型计算的小单位，可以把一段文字想成拆开来数的小块。眼前这句「查哪儿」只是输入的一小段，旧对话、文件内容、工具说明和工具返回的结果，都可能一起算进这轮输入。</p>
+  <p style="margin:0 0 20px;">模型处理过输入的开头，服务可以把这部分<span style="background:#dcebe5;padding:0 4px;border-radius:3px;">计算结果留作「笔记」</span>。下一轮从头对得上，符合条件的那一段就可能沿用。模型读完后面的新内容，现场生成这轮回答。</p>
+  <p style="margin:0 0 20px;">这个固定开头叫<span style="color:#2d5f4f;font-weight:700;">前缀</span>。在日志后面加一句问题，开头还在。在最前面插一段新说明，即便旧日志一个字没动，也可能从插入的位置开始对不上。能沿用多少，还取决于开头够不够长、服务在哪儿设缓存点、请求被送到哪里处理，以及那份缓存还在不在。</p>
+  <section role="figure" aria-label="缓存工作流：只在末尾追问和先改说明再追问" style="margin:22px 0;letter-spacing:0;">
+    <section style="background:#ffffff;padding:18px 12px 16px;border-radius:12px;text-align:center;color:#2d5f4f;line-height:1.5;">
+      <p style="margin:0;font-size:18px;font-weight:800;color:#1a1a1a;">同一份日志，哪边要重算？</p>
+      <p style="margin:4px 0 14px;font-size:14px;color:#555;">假设上轮的缓存还在，匹配的开头能沿用</p>
+      <p style="margin:0 auto;padding:10px 4px;background:#2d5f4f;color:#ffffff;font-size:15px;border-radius:8px;"><span style="font-weight:700;">上轮输入</span>　规则 → 说明 → 日志</p>
+      <section aria-hidden="true" style="margin:0 auto;width:0;height:10px;border-left:2px solid #2d5f4f;"></section>
+      <section aria-hidden="true" style="margin:0 auto;width:50%;height:10px;border:2px solid #2d5f4f;border-bottom:0;border-radius:9px 9px 0 0;"></section>
+      <table role="presentation" style="width:100%;border-collapse:separate;border-spacing:0;margin:0;text-align:center;font-size:15px;line-height:1.5;">
+        <tr>
+          <td style="width:50%;padding:0;vertical-align:top;">
+            <p aria-hidden="true" style="margin:0;font-size:14px;line-height:10px;">▼</p>
+            <p style="margin:7px 0 10px;font-weight:700;color:#1a1a1a;font-size:16px;">只在末尾追问</p>
+            <section style="margin:0 6px 0 0;">
+              <section style="padding:0 8px;background:#e8f6ee;border-radius:10px 10px 0 0;">
+                <p style="margin:0;padding:10px 0;border-bottom:1px solid #ffffff;">原规则　<span style="font-weight:700;">沿用</span></p>
+                <p style="margin:0;padding:10px 0;border-bottom:1px solid #ffffff;">原说明　<span style="font-weight:700;">沿用</span></p>
+                <p style="margin:0;padding:10px 0;">原日志　<span style="font-weight:700;">沿用</span></p>
+              </section>
+              <section style="padding:0 8px;background:#fdf1e4;color:#3a3a3a;border-top:2px dashed #d9832e;border-radius:0 0 10px 10px;">
+                <p style="margin:0;padding:10px 0;">新追问　<span style="font-weight:700;">新算</span></p>
+              </section>
+            </section>
+          </td>
+          <td style="width:50%;padding:0;vertical-align:top;">
+            <p aria-hidden="true" style="margin:0;font-size:14px;line-height:10px;">▼</p>
+            <p style="margin:7px 0 10px;font-weight:700;color:#1a1a1a;font-size:16px;">先改说明再追问</p>
+            <section style="margin:0 0 0 6px;">
+              <section style="padding:0 8px;background:#e8f6ee;border-radius:10px 10px 0 0;">
+                <p style="margin:0;padding:10px 0;">原规则　<span style="font-weight:700;">沿用</span></p>
+              </section>
+              <section style="padding:0 8px;background:#fdf1e4;color:#3a3a3a;border-top:2px dashed #d9832e;border-radius:0 0 10px 10px;">
+                <p style="margin:0;padding:10px 0;border-bottom:1px solid #ffffff;"><span style="background:#fed7aa;border-radius:3px;font-weight:700;">新说明</span>　<span style="font-weight:700;">新算</span></p>
+                <p style="margin:0;padding:10px 0;border-bottom:1px solid #ffffff;">原日志　<span style="font-weight:700;">重算</span></p>
+                <p style="margin:0;padding:10px 0;">新追问　<span style="font-weight:700;">新算</span></p>
+              </section>
+            </section>
+          </td>
+        </tr>
+      </table>
+      <section aria-hidden="true" style="margin:0 auto;width:50%;height:12px;border:2px solid #2d5f4f;border-top:0;border-radius:0 0 9px 9px;"></section>
+      <p aria-hidden="true" style="margin:0 0 6px;font-size:14px;line-height:12px;">▼</p>
+      <p style="margin:0;"><span style="display:inline-block;padding:7px 20px;background:#2d5f4f;color:#ffffff;border-radius:20px;font-size:15px;font-weight:700;">两边都要生成本轮回答</span></p>
+    </section>
+    <p style="margin:8px 0 0;font-size:14px;color:#555;line-height:1.6;text-align:center;">虚线以下要新算。<br>右边只改了说明，没变的日志也可能要重算。</p>
+  </section>
+  <section style="margin:22px 0;padding:16px 18px;background:#ffffff;border-radius:10px;border-left:4px solid #c9b879;">
+    <p style="margin:0 0 8px;"><span style="color:#2d5f4f;font-weight:800;font-size:18px;">缓存命中率</span> ＝ 命中缓存的输入 token ÷ 总输入 token</p>
+    <p style="margin:0;">假设一轮输入有 10000 个 token，其中 8000 个读到了缓存，输入缓存命中率就是 <span style="background:#dbeafe;padding:0 4px;border-radius:3px;font-weight:700;">80%</span>。这个数字说的是输入里有多少能沿用。</p>
+  </section>
+  <p style="margin:0 0 20px;">算钱还得看费率。<span style="color:#2d5f4f;font-weight:700;">普通输入、读取缓存</span>按服务各自的档计费。有的服务单独计缓存写入，还有的会收存储费。新生成的内容按输出另计，部分模型也把内部推理算进输出。命中率再高，答案很长或想得很久，总花费照样可能高。</p>
+  <p style="margin:0 0 20px;">仍以这 10000 个 token 为例。如果两边要读的材料一样多，原模型只需新处理 2000 个 token，另外 8000 个按读取缓存算。新模型若全没命中，<span style="background:#fed7aa;padding:0 4px;border-radius:3px;">10000 个都要重新处理</span>。单价低多少才能盖过这部分差价，得把两边的费率和输出一起放到账单里看。</p>
+
+  <section style="margin:32px 0 20px;padding:18px 18px;background-color:#2d5f4f;background-image:linear-gradient(135deg,#2d5f4f,#1e4236);border-radius:12px;">
+    <h2 style="margin:0;font-size:21px;line-height:1.5;font-weight:800;color:#ffffff;">四个容易多花钱的操作</h2>
+  </section>
+  <h3 style="margin:26px 0 12px;font-size:18px;line-height:1.5;font-weight:700;color:#1a1a1a;"><span style="display:inline-block;width:7px;height:18px;background:#2d5f4f;border-radius:2px;margin-right:10px;vertical-align:-2px;" aria-hidden="true"></span>01　聊到一半换模型</h3>
+  <p style="margin:0 0 20px;">聊天窗口没变，历史也还在。工具通常会把旧内容重新提交，或者从服务端保存的会话里带入。<span style="background:#fce7f3;padding:0 4px;border-radius:3px;">看得到聊天记录</span>和能用另一模型的计算结果是两回事。连同一模型，换了处理请求的路由也可能读不到原来的缓存。</p>
+  <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:800;font-size:18px;">怎么避</span>　长任务中途想换，先看还剩多少材料要带、要再问几轮。旧缓存还在，实际输入的开头和路由也匹配，切回原模型仍可能命中。新模型足够便宜，也可能在重算后更划算。比较的是<span style="background:#fef9c3;padding:0 4px;border-radius:3px;">把任务做到可用的总花费</span>，包括没做对时要补的几轮。</p>
+
+  <h3 style="margin:26px 0 12px;font-size:18px;line-height:1.5;font-weight:700;color:#1a1a1a;"><span style="display:inline-block;width:7px;height:18px;background:#2d5f4f;border-radius:2px;margin-right:10px;vertical-align:-2px;" aria-hidden="true"></span>02　临时调高推理档</h3>
+  <p style="margin:0 0 20px;">推理档有时叫 <span style="color:#2d5f4f;font-weight:700;">effort</span>，就是让模型想多深。在 Claude，同一请求的整体档位一改，消息部分可能读不到缓存，部分模型连工具和系统说明的缓存也会受影响。明确填默认档，与省略这个设置的效果一样。</p>
+  <p style="margin:0 0 20px;">OpenAI 的高档可能多花一笔<span style="background:#fed7aa;padding:0 4px;border-radius:3px;">内部推理的输出费用</span>，就算屏幕上看到的回答差不多长也是如此。至于输入读到了多少缓存，要单独看这一轮的缓存读数。</p>
+  <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:800;font-size:18px;">怎么避</span>　先按任务难度定档，确实卡住再加深。如果模型支持给每条消息单独设档，可以在末尾追加一条高档追问，把前面的内容留在原位。比对前后账单时，把输入缓存和输出推理分开看。</p>
+
+  <h3 style="margin:26px 0 12px;font-size:18px;line-height:1.5;font-weight:700;color:#1a1a1a;"><span style="display:inline-block;width:7px;height:18px;background:#2d5f4f;border-radius:2px;margin-right:10px;vertical-align:-2px;" aria-hidden="true"></span>03　停一会儿再回来</h3>
+  <p style="margin:0 0 20px;">Claude API 启用提示缓存后，默认保留 <span style="background:#dbeafe;padding:0 4px;border-radius:3px;">5 分钟</span>，再次命中能续期，也可以选写入更贵的 1 小时档。OpenAI 较新一组模型默认最低保留 30 分钟，支持这一选项的模型经 Responses API 可选最低 12 小时。</p>
+  <p style="margin:0 0 20px;">DeepSeek 说不活跃的缓存通常在几小时到几天内按尽力原则清理，<span style="color:#2d5f4f;font-weight:700;">这个范围没有保留承诺</span>。Gemini 允许主动建一份显式缓存，默认 1 小时，时长可设，也可能按存放时间收费。同样是等一顿饭，回来之后的费用要看你用哪家、选了哪种缓存。</p>
+  <section style="margin:22px 0;padding:16px 18px;background:#ffffff;border-radius:10px;border-left:4px solid #c9b879;">
+    <p style="margin:0 0 12px;">Requesty 在 2026 年 12 月 1 日公布了一份网关账单分析。它看了 10 月 24 日到 11 月 22 日经该网关处理的<span style="background:#dbeafe;padding:0 4px;border-radius:3px;">五种编码代理的生产流量</span>，挑出停顿超过 5 分钟、续轮从缓存读到的量不到上一轮输入 10% 的回合。</p>
+    <p style="margin:0;">按 token 和计费记录估算，把这些回合里重新写缓存的费用减去本可按命中读取支付的费用，差额占这批流量里 Claude 总账单的 <span style="color:#2d5f4f;font-weight:800;font-size:19px;">23.1%</span>。这是该样本的费用占比。单看停顿和读取量，无法确定这些回合每次都因缓存过期而重写。</p>
+  </section>
+  <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:800;font-size:18px;">怎么避</span>　如果工作里经常要停下来人工核对，先看实际有多少次回来要重算，再比较延长保留的写入或存储成本。停得久的话，也可以带着一份简短的进度回来，只补这一步用得上的材料。</p>
+
+  <h3 style="margin:26px 0 12px;font-size:18px;line-height:1.5;font-weight:700;color:#1a1a1a;"><span style="display:inline-block;width:7px;height:18px;background:#2d5f4f;border-radius:2px;margin-right:10px;vertical-align:-2px;" aria-hidden="true"></span>04　改工具、压历史</h3>
+  <p style="margin:0 0 20px;">有些工具通过 <span style="color:#2d5f4f;font-weight:700;">MCP</span> 接入，这是一种让 AI 连接外部工具的协议。工具能做什么、怎么调用，可能写在输入很靠前的位置。增删或重排这些定义，那份「笔记」就可能从第一个变动处接不上。</p>
+  <p style="margin:0 0 20px;">拿 Claude 来说，顺序是<span style="background:#dcebe5;padding:0 4px;border-radius:3px;">工具、系统说明、消息</span>。改了工具定义可能连带三层，改某些工具调用选项则只影响消息层。仅限制可调用的工具，或把工具延后加载，只要定义所在的前缀没变，也有机会保住已经命中的部分。</p>
+  <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:800;font-size:18px;">怎么避</span>　常用工具的说明和顺序尽量稳定，新材料往后加。对话长到找不着重点，就在阶段结束时把旧消息换成摘要。这个动作可能改掉前缀，但让下一轮带着更少材料继续做，往往比硬留全量历史更实在。</p>
+
+  <section style="margin:32px 0 20px;padding:16px 18px;background:#eef4f1;border-radius:12px;border-left:6px solid #2d5f4f;">
+    <h2 style="margin:0;font-size:21px;line-height:1.5;font-weight:800;color:#1a1a1a;">三件事，下次开工就能做</h2>
+  </section>
+  <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:700;">开工先选配置。</span>想清楚交付什么，再定模型、推理档、必要工具。整理一份短材料和查一个反复出现的报错，可以从不同档位起步。关键是别等日志、对话和排查过程全堆进去了，才为最后一个小问题临时换一整套。</p>
+  <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:700;">同一目标集中做。</span>比如把定位报错、对照上一轮结果和确认下一步放进同一工作段。到了能交代清楚的节点，把结论报一下再休息。为了续缓存多发一句无意义的话，可能还得为这一轮的输入输出付钱。</p>
+  <p style="margin:0 0 20px;"><span style="color:#2d5f4f;font-weight:700;">小活才拆出去。</span>子代理就是单独接一件小任务的另一次 AI 调用。让低成本子代理从一份日志里提取错误行的位置，只给它日志和定位要求，主模型保留完整上下文来判断原因。子代理通常要自己读材料，来回调用、汇总和返工，也可能吃掉省下的钱。</p>
+  <p style="margin:0 0 20px;">如果客户端能看实际账单或用量明细，找<span style="background:#dbeafe;padding:0 4px;border-radius:3px;">缓存读、缓存写、输出和总花费</span>。挑两次分量相近、都做到可用的任务对账，把补问和返工也算上。命中率能解释差额，值不值得换，等任务做完再看。</p>
+
+  <p style="margin:28px 0;text-align:center;font-size:0;" aria-hidden="true"><span style="display:inline-block;width:40px;height:3px;background:#c9b879;border-radius:2px;"></span></p>
+  <h2 style="margin:0 0 14px;font-size:21px;line-height:1.5;font-weight:800;color:#1a1a1a;">离开前，给自己留一行</h2>
+  <p style="margin:0 0 20px;">人做事也会遇到需要<span style="color:#2d5f4f;font-weight:700;">重新找回上下文</span>的时候。关掉日志去回一封邮件，回来盯着同一屏，可能还得再翻几页才能想起刚才排除了什么。模型能靠相同的开头接上计算，人能靠随手留下的进度更快回到任务，两边做的是不同的事。</p>
+  <p style="margin:0 0 20px;">离开前可以记三样：<span style="background:#fef9c3;padding:0 4px;border-radius:3px;">做到哪了、排除了什么、回来先做哪一步。</span>比如记一句「报错行找到了，文件路径没写错，回来先查启动时读了哪份配置」。再回来，从那份配置开始就行。</p>
+
+  <section style="margin:32px 0 0;padding:24px 0 0;border-top:1px solid #e2e2e2;">
+    <p style="margin:0;font-size:17px;font-weight:700;color:#2d5f4f;">竹心一言</p>
+  </section>
+</section>
+</body>
+</html>
